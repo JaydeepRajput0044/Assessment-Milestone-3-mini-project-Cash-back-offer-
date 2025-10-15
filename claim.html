@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8"/>
+  <title>Claim Cashback</title>
+  <link rel="stylesheet" href="/css/styles.css"/>
+</head>
+<body>
+  <div class="card">
+    <h2>Claim your Cash Back here</h2>
+
+    <p>Your Current Balance is: <strong th:text="${balance}">20000</strong></p>
+
+    <form th:action="@{/claim}" method="post">
+      <label>Enter Coupon Code:</label>
+      <input type="text" name="couponCode" placeholder="NY2020-10" />
+      <div class="actions">
+        <button type="submit">Claim</button>
+        <a th:href="@{/logout}" class="link">Logout</a>
+      </div>
+    </form>
+
+    <p th:if="${error}" th:text="${error}" class="error"></p>
+  </div>
+</body>
+</html>

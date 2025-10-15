@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8"/>
+  <title>Legion Bank - Login</title>
+  <link rel="stylesheet" href="/css/styles.css"/>
+</head>
+<body>
+  <div class="card">
+    <h2>Enter your Login Details</h2>
+    <form th:action="@{/login}" method="post">
+      <label>Customer ID:</label>
+      <input type="text" name="custId" placeholder="Cust004" />
+      <label>Password:</label>
+      <input type="password" name="password" />
+      <div class="actions">
+        <button type="submit">Login</button>
+      </div>
+    </form>
+
+    <div class="message">
+      <p th:if="${error}" th:text="${error}" class="error"></p>
+      <p>Sample credentials: <strong>Cust004 / Cust004pass</strong></p>
+    </div>
+  </div>
+</body>
+</html>

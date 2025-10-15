@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8"/>
+  <title>Cashback Result</title>
+  <link rel="stylesheet" href="/css/styles.css"/>
+</head>
+<body>
+  <div class="card">
+    <h2>Cashback Result</h2>
+
+    <p th:if="${success}" th:text="${success}" class="success"></p>
+
+    <table>
+      <tr><th>Customer ID</th><td th:text="${custId}"></td></tr>
+      <tr><th>Previous Balance</th><td th:text="${#numbers.formatDecimal(${balance.subtract(cashbackAmount)},0,'COMMA',2,'POINT')}"></td></tr>
+      <tr><th>Cashback Amount</th><td th:text="${cashbackAmount}"></td></tr>
+      <tr><th>Updated Balance</th><td th:text="${balance}"></td></tr>
+      <tr><th>Coupon</th><td th:text="${coupon.code} + ' (' + coupon.percentage + '%)'" /></tr>
+    </table>
+
+    <a th:href="@{/claim}">Back</a> | <a th:href="@{/logout}">Logout</a>
+  </div>
+</body>
+</html>
